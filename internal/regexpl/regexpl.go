@@ -48,7 +48,7 @@ type ExplainNode struct {
 type ExplainResult struct {
 	OK    bool           `json:"ok"`
 	Error *MatchError    `json:"error,omitempty"`
-	Tree  []*ExplainNode `json:"tree,omitempty"`
+	Tree  []*ExplainNode `json:"tree"`
 }
 
 // Group is one capture group of a match. A group that did not participate in
@@ -85,6 +85,9 @@ func Explain(pattern string) ExplainResult {
 	nodes, err := parseTree(pattern)
 	if err != nil {
 		return ExplainResult{OK: false, Error: err}
+	}
+	if nodes == nil {
+		nodes = make([]*ExplainNode, 0)
 	}
 	return ExplainResult{OK: true, Tree: nodes}
 }
